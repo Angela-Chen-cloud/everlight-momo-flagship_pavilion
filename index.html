@@ -120,6 +120,10 @@
 .ev #review .review-cta{display:block;margin-top:18px;padding:13px;text-align:center;border-radius:40px;background:linear-gradient(100deg,#0068b7,#009b77);color:white;font-weight:700;text-decoration:none}
 .ev #review .review-youtube{display:block;text-align:center;color:#34536b;font-size:13px;margin-top:12px;text-decoration:underline}
 @media(max-width:600px){.ev #review .review-intro{padding:15px}.ev #review .review-intro h3{font-size:19px}.ev #review .review-intro p{font-size:14px}.ev #review .review-scenes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 新增系列獨立背景 */
+.ev #indirect{--panel-art:linear-gradient(145deg,#f7fcff,#dceef7)}
+.ev #office{--panel-art:linear-gradient(145deg,#f1fff9,#c9f0e3);border-color:#56cbb0}
 </style></head><body style="margin:0"><!-- 全館共用背景：建議 2560 × 2560 px；在 main 的 style 設定 --mall-bg: url('GitHub網址')。 -->
 <main class="ev" id="top" style="--mall-bg:url('https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/BG00.png')">
 <!-- ==================================================
@@ -147,7 +151,7 @@
 <a href="#tube">LED燈管</a>
 <a href="#panel">平板燈</a>
 <a href="#desk-lamp">檯燈</a>
-<a href="#series">全館商品</a></nav>
+<a href="#indirect">全館商品</a></nav>
 <!-- ==================================================
 【03｜品牌當月活動 BN】
 可自行調整：修改 B01.jpg、活動日期、主打品項、優惠文字及 CTA 的 href。
@@ -222,15 +226,15 @@
 </section>
 <!-- ==================================================
 【04｜本月必買商品】
-可自行調整：商品編號直接填入下方 data-products，逗號分隔，依序顯示；系列 BN 仍可自行更換。
+可自行調整：商品資料於底部 PRODUCT_DATA 對應區塊獨立設定；系列 BN 仍可自行更換。
 背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG04.jpg')。 建議背景尺寸：1920 × 1080 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
 <section id="picks" class="section-bg" style="--bg-image: none; --bg-overlay: transparent; --bg-size: cover; --bg-position: center;">
 <h2>本月必買・重點推薦</h2>
-<!-- 商品設定：預設四格，14837646 為測試 ID，後三格留空。依序填入四個實際商品 ID；空格顯示待設定。只修改 data-products 內的商品編號，以半形逗號分隔。主圖建議 1000 × 1000 px。圖片、品名、售價請於底部 PRODUCT_DATA 依 ID 設定。 -->
-<div class="grid momo-products PD_wrapper" data-product-group="picks" data-products="15495365,15495363,15495364,15495361"><p class="note">商品編號待設定</p></div>
+<!-- 商品設定：請於底部 PRODUCT_DATA 對應區塊填寫四組商品資料。主圖 1000 × 1000 px。 -->
+<div class="grid momo-products PD_wrapper" data-product-group="picks"><p class="note">商品編號待設定</p></div>
 </section>
 <!-- ==================================================
 【05｜品牌主視覺輪播】
@@ -250,15 +254,15 @@
 </section>
 <!-- ==================================================
 【06｜人氣熱銷商品】
-可自行調整：商品編號直接填入下方 data-products，逗號分隔，依序顯示；系列 BN 仍可自行更換。
+可自行調整：商品資料於底部 PRODUCT_DATA 對應區塊獨立設定；系列 BN 仍可自行更換。
 背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG06.jpg')。 建議背景尺寸：1920 × 1080 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
 <section id="best" class="section-bg" style="--bg-image: none; --bg-overlay: transparent; --bg-size: cover; --bg-position: center;">
 <h2>人氣熱銷・館長推薦</h2>
-<!-- 商品設定：預設四格，14837646 為測試 ID，後三格留空。依序填入四個實際商品 ID；空格顯示待設定。只修改 data-products 內的商品編號，以半形逗號分隔。主圖建議 1000 × 1000 px。圖片、品名、售價請於底部 PRODUCT_DATA 依 ID 設定。 -->
-<div class="grid momo-products PD_wrapper" data-product-group="best" data-products="14837646,,,"><p class="note">商品編號待設定</p></div>
+<!-- 商品設定：請於底部 PRODUCT_DATA 對應區塊填寫四組商品資料。主圖 1000 × 1000 px。 -->
+<div class="grid momo-products PD_wrapper" data-product-group="best"><p class="note">商品編號待設定</p></div>
 </section>
 <!-- ==================================================
 【07｜YouTube 商品開箱】
@@ -289,7 +293,7 @@
 </section>
 <!-- ==================================================
 【08｜LED 吸頂燈主打系列】
-可自行調整：商品編號直接填入下方 data-products，逗號分隔，依序顯示；系列 BN 仍可自行更換。
+可自行調整：商品資料於底部 PRODUCT_DATA 對應區塊獨立設定；系列 BN 仍可自行更換。
 背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG08.jpg')。 建議背景尺寸：1920 × 1920 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
@@ -306,13 +310,13 @@
 <p>依坪數、亮度與需求選購</p>
 </div>
 </div>
-<!-- 商品設定：預設四格，14837646 為測試 ID，後三格留空。依序填入四個實際商品 ID；空格顯示待設定。只修改 data-products 內的商品編號，以半形逗號分隔。主圖建議 1000 × 1000 px。圖片、品名、售價請於底部 PRODUCT_DATA 依 ID 設定。 -->
-<div class="grid momo-products PD_wrapper" data-product-group="ceiling" data-products="14837646,,,"><p class="note">商品編號待設定</p></div>
+<!-- 商品設定：請於底部 PRODUCT_DATA 對應區塊填寫四組商品資料。主圖 1000 × 1000 px。 -->
+<div class="grid momo-products PD_wrapper" data-product-group="ceiling"><p class="note">商品編號待設定</p></div>
 </div>
 </section>
 <!-- ==================================================
 【09｜LED 燈泡系列】
-可自行調整：商品編號直接填入下方 data-products，逗號分隔，依序顯示；系列 BN 仍可自行更換。
+可自行調整：商品資料於底部 PRODUCT_DATA 對應區塊獨立設定；系列 BN 仍可自行更換。
 背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG09.jpg')。 建議背景尺寸：1920 × 1920 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
@@ -329,89 +333,35 @@
 <p>單入選購・多入組合</p>
 </div>
 </div>
-<!-- 商品設定：預設四格，14837646 為測試 ID，後三格留空。依序填入四個實際商品 ID；空格顯示待設定。只修改 data-products 內的商品編號，以半形逗號分隔。主圖建議 1000 × 1000 px。圖片、品名、售價請於底部 PRODUCT_DATA 依 ID 設定。 -->
-<div class="grid momo-products PD_wrapper" data-product-group="bulbs" data-products="14837646,,,"><p class="note">商品編號待設定</p></div>
+<!-- 商品設定：請於底部 PRODUCT_DATA 對應區塊填寫四組商品資料。主圖 1000 × 1000 px。 -->
+<div class="grid momo-products PD_wrapper" data-product-group="bulbs"><p class="note">商品編號待設定</p></div>
 </div>
 </section>
 <!-- ==================================================
 【10｜間接照明系列】
-可自行調整：修改 E03 至 E06 圖片、分類名稱與連結；保留 id 供八宮格跳轉。
+可自行調整：商品資料於底部 PRODUCT_DATA 對應區塊獨立設定；保留 id 供快速分類跳轉。
 背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG10.jpg')。 建議背景尺寸：1920 × 1080 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
-<section id="series" class="section-bg" style="--bg-image: none; --bg-overlay: transparent; --bg-size: cover; --bg-position: center;">
-<h2>探索更多照明系列</h2>
-<div class="grid">
-<article class="tile" id="downlight">
-<div class="media "><span>圖片預留<br>E03.jpg<br>800 × 600 px</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：800 × 600 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img data-src="https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/E03.jpg" alt="" loading="lazy">
-</div>
-<h3>LED 崁燈</h3>
-<p class="note">商品連結待提供</p>
-</article>
-<article class="tile" id="tube">
-<div class="media "><span>圖片預留<br>E04.jpg<br>800 × 600 px</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：800 × 600 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img data-src="https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/E04.jpg" alt="" loading="lazy">
-</div>
-<h3>LED 燈管</h3>
-<p class="note">商品連結待提供</p>
-</article>
-<article class="tile" id="panel">
-<div class="media "><span>圖片預留<br>E05.jpg<br>800 × 600 px</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：800 × 600 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img data-src="https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/E05.jpg" alt="" loading="lazy">
-</div>
-<h3>LED 平板燈</h3>
-<p class="note">商品連結待提供</p>
-</article>
-<article class="tile" id="desk-lamp">
-<div class="media "><span>圖片預留<br>E06.jpg（LED 檯燈）<br>800 × 600 px</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：800 × 600 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img data-src="https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/E06.jpg" alt="" loading="lazy">
-</div>
-<h3>LED 檯燈</h3>
-<p class="note">商品連結待提供</p>
-</article>
-</div>
+<section id="indirect" class="section-bg" style="--bg-image: none; --bg-overlay: transparent; --bg-size: cover; --bg-position: center;">
+<h2>間接照明系列</h2>
+<span id="downlight"></span>
+<!-- 商品資料請於底部 PRODUCT_DATA.indirect 獨立設定。 -->
+<div class="grid momo-products PD_wrapper" data-product-group="indirect"><p class="note">商品編號待設定</p></div>
 </section>
 <!-- ==================================================
 【11｜商辦空間系列】
-可自行調整：修改 E03 至 E06 圖片、分類名稱與連結；保留 id 供八宮格跳轉。
+可自行調整：商品資料於底部 PRODUCT_DATA 對應區塊獨立設定；保留 id 供快速分類跳轉。
 背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG10.jpg')。 建議背景尺寸：1920 × 1080 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
-<section id="series" class="section-bg" style="--bg-image: none; --bg-overlay: transparent; --bg-size: cover; --bg-position: center;">
-<h2>探索更多照明系列</h2>
-<div class="grid">
-<article class="tile" id="downlight">
-<div class="media "><span>圖片預留<br>E03.jpg<br>800 × 600 px</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：800 × 600 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img data-src="https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/E03.jpg" alt="" loading="lazy">
-</div>
-<h3>LED 崁燈</h3>
-<p class="note">商品連結待提供</p>
-</article>
-<article class="tile" id="tube">
-<div class="media "><span>圖片預留<br>E04.jpg<br>800 × 600 px</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：800 × 600 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img data-src="https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/E04.jpg" alt="" loading="lazy">
-</div>
-<h3>LED 燈管</h3>
-<p class="note">商品連結待提供</p>
-</article>
-<article class="tile" id="panel">
-<div class="media "><span>圖片預留<br>E05.jpg<br>800 × 600 px</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：800 × 600 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img data-src="https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/E05.jpg" alt="" loading="lazy">
-</div>
-<h3>LED 平板燈</h3>
-<p class="note">商品連結待提供</p>
-</article>
-<article class="tile" id="desk-lamp">
-<div class="media "><span>圖片預留<br>E06.jpg（LED 檯燈）<br>800 × 600 px</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：800 × 600 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img data-src="https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/E06.jpg" alt="" loading="lazy">
-</div>
-<h3>LED 檯燈</h3>
-<p class="note">商品連結待提供</p>
-</article>
-</div>
+<section id="office" class="section-bg" style="--bg-image: none; --bg-overlay: transparent; --bg-size: cover; --bg-position: center;">
+<h2>商辦空間系列</h2>
+<span id="tube"></span><span id="panel"></span><span id="desk-lamp"></span>
+<!-- 商品資料請於底部 PRODUCT_DATA.office 獨立設定。 -->
+<div class="grid momo-products PD_wrapper" data-product-group="office"><p class="note">商品編號待設定</p></div>
 </section>
 <!-- ==================================================
 【12｜億光 LED 照明小學堂】
@@ -427,7 +377,7 @@
 <h3>坪數怎麼選？</h3>
 <p>依空間大小參考商品適用坪數。</p>
 <div class="media "><span>圖片預留<br>G01.jpg<br>800 × 1000 px</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：800 × 1000 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img data-src="https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/G01.jpg" alt="" loading="lazy">
+<!-- 建議圖片尺寸：800 × 1000 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img src="https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/G01.png" alt="" loading="lazy">
 </div>
 </div>
 <div class="tile">
@@ -454,7 +404,7 @@
 </div>
 </section>
 <!-- ==================================================
-【12｜五大照明實績案例】
+【13｜五大照明實績案例】
 可自行調整：修改 H01 至 H05 為原廠授權實績照片及案例名稱。
 背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG13.jpg')。 建議背景尺寸：1920 × 1920 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
@@ -499,7 +449,7 @@
 </div>
 </section>
 <!-- ==================================================
-【13｜品牌形象影片】
+【14｜品牌形象影片】
 可自行調整：替換 iframe src 與下方 YouTube 連結的影片 ID；目前保留原廠影片。
 背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG14.jpg')。 建議背景尺寸：1920 × 1080 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
@@ -517,7 +467,7 @@
 <p>
 </section>
 <!-- ==================================================
-【14｜品牌故事】
+【15｜品牌故事】
 可自行調整：修改 I01.jpg、品牌介紹與核心價值；避免未販售的智能物聯訴求。
 背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG15.jpg')。 建議背景尺寸：1920 × 1080 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
@@ -550,7 +500,7 @@
 </div>
 </section>
 <!-- ==================================================
-【15｜安裝與售後服務】
+【16｜安裝與售後服務】
 可自行調整：修改實際安裝、保固、使用說明及客服資訊。
 背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG16.jpg')。 建議背景尺寸：1920 × 600 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
@@ -563,7 +513,7 @@
 </div>
 </section>
 <!-- ==================================================
-【16｜品牌頁尾】
+【17｜品牌頁尾】
 可自行調整：修改品牌標語及 Logo（800 × 200 px 透明 PNG）；保留 #top 可返回頂端。
 背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG17.jpg')。 建議背景尺寸：1920 × 400 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
@@ -575,24 +525,60 @@
 <a href="#top">TOP</a></footer>
 </main>
 <script>
-/* 【商品資料設定】四個商品區共用資料。依商品 ID 填入圖片網址、品名、售價。
-   同一 ID 只需設定一次；售價可填 "$999" 或留空。圖片建議 1000 × 1000 px。
-   未填資料時顯示預留文字，不會自動取得即時售價。 */
+/* 【商品資料設定】六組獨立維護，每組四個商品。圖片 1000 × 1000 px；售價手動填寫。 */
 const PRODUCT_DATA = {
-  "14837646": { image: "https://i2.momoshop.com.tw/1778133945/goodsimg/0014/837/646/14837646_R_m.webp", name: "", price: "" },
-  "15495365": { image: "", name: "", price: "" },
-  "15495363": { image: "", name: "", price: "" },
-  "15495364": { image: "", name: "", price: "" },
-  "15495361": { image: "", name: "", price: "" }
+  // 【本月必買】
+  picks: [
+    {"id": "15495365", "image": "", "name": "", "price": ""},
+    {"id": "15495363", "image": "", "name": "", "price": ""},
+    {"id": "15495364", "image": "", "name": "", "price": ""},
+    {"id": "15495361", "image": "", "name": "", "price": ""}
+  ],
+  // 【人氣熱銷】
+  best: [
+    {"id": "14837646", "image": "https://i2.momoshop.com.tw/1778133945/goodsimg/0014/837/646/14837646_R_m.webp", "name": "", "price": ""},
+    {"id": "", "image": "", "name": "", "price": ""},
+    {"id": "", "image": "", "name": "", "price": ""},
+    {"id": "", "image": "", "name": "", "price": ""}
+  ],
+  // 【LED 吸頂燈】
+  ceiling: [
+    {"id": "14837646", "image": "https://i2.momoshop.com.tw/1778133945/goodsimg/0014/837/646/14837646_R_m.webp", "name": "", "price": ""},
+    {"id": "", "image": "", "name": "", "price": ""},
+    {"id": "", "image": "", "name": "", "price": ""},
+    {"id": "", "image": "", "name": "", "price": ""}
+  ],
+  // 【LED 燈泡】
+  bulbs: [
+    {"id": "14837646", "image": "https://i2.momoshop.com.tw/1778133945/goodsimg/0014/837/646/14837646_R_m.webp", "name": "", "price": ""},
+    {"id": "", "image": "", "name": "", "price": ""},
+    {"id": "", "image": "", "name": "", "price": ""},
+    {"id": "", "image": "", "name": "", "price": ""}
+  ],
+  // 【間接照明】
+  indirect: [
+    {"id": "", "image": "", "name": "", "price": ""},
+    {"id": "", "image": "", "name": "", "price": ""},
+    {"id": "", "image": "", "name": "", "price": ""},
+    {"id": "", "image": "", "name": "", "price": ""}
+  ],
+  // 【商辦空間】
+  office: [
+    {"id": "", "image": "", "name": "", "price": ""},
+    {"id": "", "image": "", "name": "", "price": ""},
+    {"id": "", "image": "", "name": "", "price": ""},
+    {"id": "", "image": "", "name": "", "price": ""}
+  ]
 };
 for(const el of document.querySelectorAll('.ev .momo-products')){
- const ids=(el.dataset.products||'').split(',').map(x=>x.trim());
- while(ids.length<4) ids.push('');
+ const items=(PRODUCT_DATA[el.dataset.productGroup]||[]).slice(0,4);
+ while(items.length<4) items.push({id:'',image:'',name:'',price:''});
  el.replaceChildren();
- if(!ids.length){const p=document.createElement('p');p.className='note';p.textContent='商品編號待設定｜主圖 1000 × 1000 px';el.append(p);continue;}
- for(const [index,id] of ids.entries()){
+ if(!items.length){const p=document.createElement('p');p.className='note';p.textContent='商品編號待設定｜主圖 1000 × 1000 px';el.append(p);continue;}
+ for(const [index,data] of items.entries()){
+  const id=String(data.id||'').trim();
   if(!/^\d+$/.test(id)){const card=document.createElement('div');card.className='tile';const media=document.createElement('div');media.className='media square';media.textContent='商品主圖 1000 × 1000 px';const name=document.createElement('h3');name.textContent='商品 ' +(index+1)+'｜ID 待設定';card.append(media,name);el.append(card);continue;}
-  const data=PRODUCT_DATA[id]||{};
+
   const card=document.createElement('div');card.className='tile PD_slide js-PD_id';card.dataset.id=id;
   const a=document.createElement('a');a.className='PD js-PD_url';a.href='https://www.momoshop.com.tw/goods/GoodsDetail.jsp?i_code='+id;
   const media=document.createElement('div');media.className='media square PD_img';
