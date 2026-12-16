@@ -30,7 +30,9 @@
 /* 圖片完整顯示：contain 不裁切；改成 cover 會填滿但可能裁切。 */
 .ev #guide .media{aspect-ratio:4/5}.ev #cases .hero .media,.ev #story .media{aspect-ratio:16/9}
 .ev .logo img{max-width:220px;width:100%;height:auto;vertical-align:middle}
-
+/* 售後服務圖片比例 */
+.ev #service .media {
+    aspect-ratio: 16/9;}
 /* V7.3：各主題背景設定（在各主題起始標籤 style 中修改）。
    --bg-image: none 或 url('https://.../BG01.jpg'); --bg-overlay: 遮罩色（透明度 0~1）；
    --bg-size: cover / contain / 100% auto；--bg-position: center top 等；
@@ -62,6 +64,41 @@
 .ev .momo-products img:not([src]){display:none}.ev .momo-products .media:has(img[src]) span{display:none}
 .ev .logo img{font-size:0;color:transparent}
 .ev .momo-products{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:600px){.ev .momo-products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ==================================================
+   全館滿版背景，中央內容維持最大 1200px
+   ================================================== */
+
+/* 全館寬度 */
+.ev {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+}
+
+/* 各主題背景滿版，內容置中 */
+.ev section.section-bg {
+    padding-left: max(16px, calc((100% - 1168px) / 2));
+    padding-right: max(16px, calc((100% - 1168px) / 2));
+}
+
+/* 七大快速分類 */
+.ev .nav {
+    padding-left: max(12px, calc((100% - 1176px) / 2));
+    padding-right: max(12px, calc((100% - 1176px) / 2));
+}
+
+/* 手機版左右間距 */
+@media (max-width: 600px) {
+    .ev section.section-bg {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .ev .nav {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
 </style></head><body style="margin:0"><!-- 全館共用背景：建議 1920 × 1920 px；在 main 的 style 設定 --mall-bg: url('GitHub網址')。 -->
 <main class="ev" id="top" style="--mall-bg:none">
 <!-- ==================================================
