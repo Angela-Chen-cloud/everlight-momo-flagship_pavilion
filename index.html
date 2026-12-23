@@ -278,6 +278,97 @@
     opacity: .85;
 }
 /* ========================================
+   十大商品分類｜手機及平板橫向滑動
+   全部分類單排排列，每次顯示兩個
+======================================== */
+
+@media (max-width: 1024px) {
+
+    .ev > .nav {
+        display: grid;
+
+        /* 全部分類維持單排 */
+        grid-template-columns: none;
+        grid-template-rows: 1fr;
+        grid-auto-flow: column;
+
+        /* 每次顯示兩個分類 */
+        grid-auto-columns: calc((100% - 10px) / 2);
+
+        gap: 10px;
+        padding: 12px;
+        min-width: 0;
+        box-sizing: border-box;
+
+        /* 開啟左右滑動 */
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        /* 滑動自動對齊 */
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 12px;
+        scroll-behavior: smooth;
+
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+
+        /* 隱藏捲動條，保留滑動功能 */
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    /* 分類按鈕樣式 */
+    .ev .nav a {
+        grid-column: auto;
+        grid-row: auto;
+
+        min-width: 0;
+        min-height: 50px;
+
+        box-sizing: border-box;
+        padding: 12px 8px;
+
+        font-size: 16px;
+        font-weight: 700;
+        white-space: nowrap;
+
+        scroll-snap-align: start;
+    }
+
+    /* 隱藏 Chrome、Safari 捲動條 */
+    .ev > .nav::-webkit-scrollbar {
+        display: none;
+    }
+
+}
+
+
+/* ========================================
+   手機版分類按鈕細部設定
+======================================== */
+
+@media (max-width: 600px) {
+
+    .ev .nav a {
+        font-size: 15px;
+        min-height: 46px;
+    }
+
+}
+
+
+/* ========================================
+   尊重裝置減少動態效果設定
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ev > .nav {
+        scroll-behavior: auto;
+    }
+
+}
+/* ========================================
    本月強檔活動｜滿版 BN 設定
    建議圖片尺寸：1920 × 720 px
 ======================================== */
@@ -484,9 +575,35 @@
         transform: none;
     }
 }
+/* ========================================
+   LED 照明小學堂｜手機版單欄閱讀
+======================================== */
+
+@media (max-width: 600px) {
+
+    .ev .lighting-guide .grid {
+        grid-template-columns: minmax(0,1fr);
+        gap: 16px;
+    }
+
+    .ev .lighting-guide .tile {
+        min-width: 0;
+        padding: 14px;
+    }
+
+    .ev .lighting-guide .tile h3 {
+        font-size: 20px;
+        line-height: 1.5;
+    }
+
+    .ev .lighting-guide .tile p {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+}
 
 </style>
-<base target="_blank">
 </head><body style="margin:0"><!-- 全館共用背景：建議 2560 × 2560 px；在 main 的 style 設定 --mall-bg: url('GitHub網址')。 -->
 <main class="ev" id="top" style="--mall-bg:url('images/common/background.png')">
 <!-- ==================================================
@@ -785,7 +902,7 @@
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
-<section id="guide" class="section-bg" style="--bg-image: none; --bg-overlay: transparent; --bg-size: cover; --bg-position: center;">
+<section id="guide" class="section-bg lighting-guide" style="--bg-image: none; --bg-overlay: transparent; --bg-size: cover; --bg-position: center;">
 <h2>億光 LED 照明小學堂</h2>
 <div class="grid">
 <div class="tile">
@@ -944,7 +1061,7 @@
     <p class="brand-slogan">
         科技好光，點亮美好生活
     </p></a>
-    <a class="brand-top" href="#top" target="_self">
+    <a class="brand-top" href="#top">
     ↑ TOP
     </a>
 </footer>
@@ -1029,5 +1146,22 @@ for(const c of document.querySelectorAll('.ev-carousel')){
  track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1))}});
  setInterval(()=>{if(!stopped&&!hover&&!focused&&!document.hidden&&slides.length>1)go(index+1)},Math.max(1000,Number(c.dataset.interval)||5000));update();
 }
+</script>
+<script>
+/* ========================================
+   億光品牌館｜超連結統一另開新分頁
+   排除 TOP、頁內跳轉及尚未設定的網址
+======================================== */
+
+document.querySelectorAll('.ev a[href]').forEach(function(link) {
+
+    const href = link.getAttribute('href').trim();
+
+    if (/^https?:\/\//i.test(href) || href.startsWith('//')) {
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener noreferrer');
+    }
+
+});
 </script>
 </body></html>
