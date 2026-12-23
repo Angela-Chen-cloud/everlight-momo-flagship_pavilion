@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- V8.0 維護說明：使用 UTF-8 編輯。Ctrl+F 搜尋【區塊編號】或圖片檔名。
-圖片：先全域取代 https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/ 為實際 GitHub 圖片目錄，再逐張將 img 的 data-src 改為 src。
-未設定圖片與開箱影片保持 data-src，避免載入無效網址。固定網址覆蓋圖片可能受快取影響。
+<!-- V9.2 本地圖片與 momo 商品圖管理維護說明：使用 UTF-8 編輯。Ctrl+F 搜尋【區塊編號】或圖片檔名。
+非商品圖片：依 images 各主題資料夾存放；檔名及副檔名須完全一致。商品主圖請於 PRODUCT_DATA 貼入 momo 官方圖片完整網址。
+圖片未放入時可能顯示預留文字；上架前請補齊圖片。覆蓋圖片可能受快取影響。
 上架前請移除待填文字、確認實際連結、原廠授權及 momo 支援的 HTML/CSS/iframe。 -->
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Everlight 億光照明,品牌旗艦館</title><style>
 /* 全館主色、最大寬度、基礎字體：修改變數與 max-width、font。 */
@@ -32,7 +32,7 @@
 .ev .logo img{max-width:220px;width:100%;height:auto;vertical-align:middle}
 
 /* V8.0：各主題背景設定（在各主題起始標籤 style 中修改）。
-   --bg-image: none 或 url('https://.../BG01.jpg'); --bg-overlay: 遮罩色（透明度 0~1）；
+   --bg-image: none 或 url('images/common/header_bg.jpg'); --bg-overlay: 遮罩色（透明度 0~1）；
    --bg-size: cover / contain / 100% auto；--bg-position: center top 等；
    --bg-color: 底色；--bg-padding: 上下留白；--bg-title: 主標題；--bg-subtitle: 英文標題；--bg-text: 區塊文字。
    商品卡片及內部 BN 保留原底色，確保文字可讀。 */
@@ -124,55 +124,473 @@
 /* 新增系列獨立背景 */
 .ev #indirect{--panel-art:linear-gradient(145deg,#f7fcff,#dceef7)}
 .ev #office{--panel-art:linear-gradient(145deg,#f1fff9,#c9f0e3);border-color:#56cbb0}
+
+/* V9.2 商品文字：促銷口號、單行品名、最大價格，全部置中 */
+.ev .momo-products .tile>a,.ev .momo-products .tile{min-width:0}
+.ev .momo-products .product-promo{
+    background:linear-gradient(100deg,#0068b7,#009b77);
+    color:#fff;
+    font-size:16px;
+    font-weight:700;
+    text-align:center;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    width:100%;
+    min-width:0;
+    line-height:1.5;
+    padding:3px 5px;
+    border-radius:3px;
+    margin:4px 0 0;
+}
+
+.ev .momo-products .product-promo:empty{
+    background:transparent;
+    min-height:30px;
+}
+.ev .momo-products h3{font-size:20px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;margin:3px 0 6px;line-height:1.4}
+.ev .momo-products .tile>a>.price,.ev .momo-products .tile>.price{font-size:32px;line-height:1.2;text-align:center;margin-top:auto;padding:4px 0;color:#D71970;font-weight:700;overflow-wrap:anywhere}
+.ev .momo-products .price .currency{font-size:18px;margin-right:2px}.ev .momo-products .price.is-empty{font-size:16px}
+@media(max-width:600px){.ev .momo-products .product-promo{font-size:14px}.ev .momo-products h3{font-size:16px}.ev .momo-products .tile>a>.price,.ev .momo-products .tile>.price{font-size:26px}.ev .momo-products .price .currency{font-size:16px}.ev .momo-products .price.is-empty{font-size:14px}}
+/* ========================================
+   橫式品牌版頭與版尾
+======================================== */
+
+.ev .brand-strip {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 18px 30px;
+    box-sizing: border-box;
+}
+/* 品牌 LOGO */
+.ev .brand-strip .logo {
+    flex-shrink: 0;
+}
+.ev .brand-strip .logo img {
+    display: block;
+    width: 180px;
+    height: auto;
+}
+/* 品牌標語 */
+.ev .brand-strip .brand-slogan {
+    margin: 0;
+    padding-left: 28px;
+    border-left: 1px solid #ffffff55;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #fff;
+    white-space: nowrap;
+}
+/* 版頭背景 */
+.ev .head.brand-strip {
+    --bg-padding: 18px;
+    background: linear-gradient(
+        110deg,
+        #091d3b,
+        #103e60 65%,
+        #076d79
+    );
+    border-bottom: 2px solid #00d9ef;
+}
+/* 版尾背景 */
+.ev footer.brand-strip {
+    --bg-padding: 14px;
+    background: linear-gradient(
+        110deg,
+        #0b2545,
+        #103d58
+    );
+    border-top: 2px solid #009b77;
+}
+/* 版尾 LOGO */
+.ev footer.brand-strip .logo img {
+    width: 150px;
+}
+/* 版尾品牌標語 */
+.ev footer.brand-strip .brand-slogan {
+    font-size: 18px;
+}
+/* TOP 返回頂端按鈕 */
+.ev .brand-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 20px;
+    border: 1px solid #ffffff66;
+    border-radius: 30px;
+    background: #ffffff12;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.ev .brand-top:hover {
+    background: #009b77;
+}
+/* 手機版橫式品牌識別 */
+@media (max-width: 600px) {
+    .ev .brand-strip {
+        gap: 10px;
+        padding: 12px 10px;
+    }
+    .ev .head.brand-strip,
+    .ev footer.brand-strip {
+        --bg-padding: 12px;
+    }
+    .ev .brand-strip .logo img {
+        width: 105px;
+    }
+    .ev .brand-strip .brand-slogan {
+        padding-left: 10px;
+        font-size: clamp(10px, 3vw, 14px);
+        letter-spacing: 0;
+    }
+    .ev footer.brand-strip .logo img {
+        width: 85px;
+    }
+    .ev footer.brand-strip .brand-slogan {
+        font-size: clamp(9px, 2.6vw, 12px);
+    }
+    .ev .brand-top {
+        padding: 6px 8px;
+        font-size: 11px;
+    }
+}
+/* 品牌識別帶超連結 */
+.ev .brand-strip .brand-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: inherit;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+    transition: opacity .2s ease;
+}
+
+/* 滑鼠移入效果 */
+.ev .brand-strip .brand-link:hover {
+    opacity: .85;
+}
+/* ========================================
+   本月強檔活動｜滿版 BN 設定
+   建議圖片尺寸：1920 × 720 px
+======================================== */
+
+.ev #monthly .monthly-banner {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(120deg,#092c54,#075e89);
+    border: 1px solid #e5bc7066;
+    box-sizing: border-box;
+}
+
+.ev #monthly .monthly-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* BN 下方雙商品購買按鈕 */
+.ev #monthly .monthly-buttons {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 16px;
+    padding: 16px;
+}
+
+.ev #monthly .monthly-buttons .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 14px 10px;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    background: linear-gradient(135deg,#ffe6a2,#ffce65);
+    color: #092c54;
+    border-radius: 30px;
+    text-decoration: none;
+}
+
+/* 滑鼠移至按鈕時的效果 */
+.ev #monthly .monthly-buttons .cta:hover {
+    background: linear-gradient(135deg,#fff0bd,#ffd97e);
+}
+
+/* 手機版設定 */
+@media (max-width: 600px) {
+    .ev #monthly .monthly-buttons {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .ev #monthly .monthly-buttons .cta {
+        font-size: 14px;
+        padding: 12px 5px;
+    }
+}
+/* ========================================
+   系列滿版 BN 圖片設定
+   適用：LED 吸頂燈、LED 燈泡
+   建議尺寸：1920 × 720 px
+======================================== */
+
+.ev .series-banner {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.ev .series-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0;
+}
+
+/* ========================================
+   十大商品分類｜科技光感互動導覽
+======================================== */
+
+/* 電腦版：10 欄單排 */
+.ev > .nav {
+    display: grid;
+    grid-template-columns: repeat(10,minmax(0,1fr));
+    gap: 8px;
+    padding: 12px;
+    border-radius: 14px;
+}
+
+/* 分類按鈕基本樣式 */
+.ev .nav a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 4px;
+    border-radius: 8px;
+    background: linear-gradient(145deg,#ffffff,#dceef8);
+    color: #092c54;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    box-shadow: 0 3px 8px #071d4025;
+    transition:
+        transform .25s ease,
+        background .25s ease,
+        color .25s ease,
+        box-shadow .25s ease;
+}
+
+/* LED吸頂燈：品牌科技藍 */
+.ev .nav a:first-child {
+    background: linear-gradient(135deg,#0089da,#00539c);
+    color: #ffffff;
+}
+
+/* LED燈泡：品牌科技綠 */
+.ev .nav a:nth-child(2) {
+    background: linear-gradient(135deg,#00b993,#00775d);
+    color: #ffffff;
+}
+
+/* 看更多：深科技藍 */
+.ev .nav a.nav-more {
+    background: linear-gradient(135deg,#163f60,#092c54);
+    border: 1px solid #55cfe0;
+    color: #ffffff;
+}
+
+/* 取消舊版最後一個按鈕跨欄設定 */
+.ev .nav a:last-child {
+    grid-column: auto;
+}
+
+/* 滑鼠移入：浮起、發光、漸層變色 */
+@media (hover: hover) {
+    .ev .nav a:hover {
+        transform: translateY(-4px);
+        background: linear-gradient(135deg,#0089da,#009b77);
+        color: #ffffff;
+        box-shadow:
+            0 0 16px #00d9ef99,
+            0 6px 12px #00000044;
+        z-index: 2;
+    }
+}
+
+/* 點擊時微縮回饋 */
+.ev .nav a:active {
+    transform: scale(.96);
+}
+
+/* 鍵盤操作提示 */
+.ev .nav a:focus-visible {
+    outline: 2px solid #00d9ef;
+    outline-offset: 2px;
+}
+
+/* 平板版：5 欄 × 2 排 */
+@media (max-width: 900px) {
+    .ev > .nav {
+        grid-template-columns: repeat(5,minmax(0,1fr));
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .ev .nav a {
+        font-size: 14px;
+    }
+}
+
+/* 手機版：5 欄 × 2 排 */
+@media (max-width: 600px) {
+    .ev > .nav {
+        grid-template-columns: repeat(5,minmax(0,1fr));
+        gap: 5px;
+        padding: 8px;
+    }
+
+    .ev .nav a {
+        font-size: clamp(10px,2.6vw,13px);
+        min-height: 42px;
+        padding: 10px 2px;
+        border-radius: 6px;
+    }
+}
+
+/* 減少動態效果的裝置設定 */
+@media (prefers-reduced-motion: reduce) {
+    .ev .nav a {
+        transition: none;
+    }
+
+    .ev .nav a:hover,
+    .ev .nav a:active {
+        transform: none;
+    }
+}
+
 </style></head><body style="margin:0"><!-- 全館共用背景：建議 2560 × 2560 px；在 main 的 style 設定 --mall-bg: url('GitHub網址')。 -->
-<main class="ev" id="top" style="--mall-bg:url('https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/BG00.png')">
+<main class="ev" id="top" style="--mall-bg:url('images/common/background.png')">
 <!-- ==================================================
 【01｜品牌館招】
 可自行調整：修改 Logo、品牌名稱、標語；Logo 可使用 A01.png。
-背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG01.jpg')。 建議背景尺寸：1920 × 400 px（可裁切，勿放重要文字）。
+背景圖：將下方 --bg-image: none 改為 --bg-image: url('images/common/header_bg.jpg')。 建議背景尺寸：1920 × 400 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
-<header class="head section-bg" style="--bg-image: none; --bg-overlay: transparent; --bg-size: cover; --bg-position: center;">
-<div class="logo"><img src="https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/everlight_LOGO-White.png" alt="億光照明品牌標誌">
-</div>
-<p>科技好光，點亮美好生活</p></header>
+<!-- 品牌館招｜橫式科技識別帶 -->
+<header class="head section-bg brand-strip">
+    <a class="brand-link" href="#">
+    <div class="logo">
+        <img src="images/common/logo_white.png"
+             alt="億光照明品牌">
+    </div>
+    <p class="brand-slogan">
+        科技好光，點亮美好生活
+    </p></a>
+</header>
 <!-- ==================================================
 【02｜七大快速分類（純文字）】
 可自行調整：修改分類文字與 href；#ceiling 等為館內錨點，亦可替換為 momo 分類網址。
-背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG02.jpg')。 建議背景尺寸：1920 × 600 px（可裁切，勿放重要文字）。
+背景圖：將下方 --bg-image: none 改為 --bg-image: url('images/common/nav_bg.jpg')。 建議背景尺寸：1920 × 600 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
-<nav class="grid nav section-bg" style="--bg-image: none; --bg-overlay: transparent; --bg-size: cover; --bg-position: center;">
-<a href="#ceiling">吸頂燈</a>
-<a href="#bulbs">LED燈泡</a>
-<a href="#downlight">LED崁燈</a>
-<a href="#tube">LED燈管</a>
-<a href="#panel">平板燈</a>
-<a href="#desk-lamp">檯燈</a>
-<a href="#indirect">全館商品</a></nav>
+<!-- ==================================================
+【02｜十大商品分類導覽】
+可自行調整：分類名稱、排列順序及 href 超連結。
+電腦版：10 欄 × 1 排
+手機版：5 欄 × 2 排
+================================================== -->
+
+<nav class="grid nav section-bg"
+     style="--bg-image: none;
+            --bg-overlay: transparent;
+            --bg-size: cover;
+            --bg-position: center;">
+
+    <!-- LED吸頂燈 -->
+    <a href="#">LED吸頂燈</a>
+
+    <!-- LED燈泡 -->
+    <a href="#">LED燈泡</a>
+
+    <!-- LED燈管 -->
+    <a href="#">LED燈管</a>
+
+    <!-- LED支架燈 -->
+    <a href="#">LED支架燈</a>
+
+    <!-- LED崁燈 -->
+    <a href="#">LED崁燈</a>
+
+    <!-- 感應系列 -->
+    <a href="#">感應系列</a>
+
+    <!-- 平板燈 -->
+    <a href="#">平板燈</a>
+
+    <!-- LED檯燈 -->
+    <a href="#">LED檯燈</a>
+
+    <!-- 電源配件 -->
+    <a href="#">電源配件</a>
+
+    <!-- 看更多商品 -->
+    <a class="nav-more" href="#">看更多 ›</a>
+
+</nav>
 <!-- ==================================================
 【03｜品牌當月活動 BN】
 可自行調整：修改 B01.jpg、活動日期、主打品項、優惠文字及 CTA 的 href。
-背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG03.jpg')。 建議背景尺寸：1920 × 1440 px（可裁切，勿放重要文字）。
+背景圖：將下方 --bg-image: none 改為 --bg-image: url('images/monthly/background.jpg')。 建議背景尺寸：1920 × 1440 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
 <section id="monthly" class="promo section-bg" style="--bg-image: none; --bg-overlay: transparent; --bg-size: cover; --bg-position: center;">
 <h2>本月強檔活動</h2>
-<div class="hero ">
-<div class="media "><span>圖片預留<br>B01.jpg<br>1600 × 1200 px</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：1600 × 1200 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img src="https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/brand_monthly_activities-1.png" alt="億光星飛吸頂燈買就送基本安裝以及無線吸塵器" loading="lazy">
-</div>
-<div>
-<h3>60W/80W星飛遙控吸頂燈</h3>
-<p>2027/01/01-2027/2/26<br>買就送 基本安裝服務 +富士電通-3in1無線氣旋吸塵器</p>
-<a class="cta" href="https://www.momoshop.com.tw/product/9609866">60W 立即搶購 ›</a>
-<a class="cta" href="https://www.momoshop.com.tw/product/9609865">80W 立即搶購 ›</a>
-</div>
-</div>
-<!-- 次活動卡片：可修改商品名稱、日期、贈品、按鈕文字及 href 活動網址；複製 article 可新增活動。 -->
+
+<!-- ========================================
+     本月強檔活動｜滿版主活動 BN
+     圖片尺寸：1920 × 720 px
+     圖片位置：images/monthly/banner.png
+========================================= -->
+
+<div class="monthly-banner">
+    <!-- 滿版活動圖片 -->
+    <img src="images/monthly/banner.png"
+         alt="億光60W及80W星飛遙控吸頂燈開館慶"
+         loading="lazy">
+    <!-- 商品購買按鈕 -->
+    <div class="monthly-buttons">
+        <!-- 60W 商品連結 -->
+        <a class="cta"
+           href="https://www.momoshop.com.tw/product/9609866">
+            60W 立即搶購 ›
+        </a>
+        <!-- 80W 商品連結 -->
+        <a class="cta"
+           href="https://www.momoshop.com.tw/product/9609865">
+            80W 立即搶購 ›
+        </a>
+    </div>
+</div><!-- 次活動卡片：可修改商品名稱、日期、贈品、按鈕文字及 href 活動網址；複製 article 可新增活動。 -->
 <div class="offer-grid">
 <article class="offer-card">
 <div class="offer-body"><div class="offer-copy">
@@ -182,7 +600,7 @@
 <div class="offer-gift"><strong>買就送</strong><p>東芝澄燈泡</p><p class="offer-detail">11.8W 白光 4入</p></div>
 </div>
 <!-- 贈品圖：上傳 GIFT01.png 至 GitHub 後，將 data-src 改成 src 即可顯示；600×600 PNG -->
-<div class="gift-image"><img src="https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/brand_monthly_activities-2.png" alt="50W星炫遙控吸頂燈送東芝澄燈泡11.8W 白光 4入" loading="lazy"></div>
+<div class="gift-image"><img src="images/monthly/gift_01.png" alt="50W星炫遙控吸頂燈送東芝澄燈泡11.8W 白光 4入" loading="lazy"></div>
 </div>
 <a class="cta" href="https://www.momoshop.com.tw/product/13324355">立即搶購 ›</a>
 </article>
@@ -194,7 +612,7 @@
 <div class="offer-gift"><strong>買就送</strong><p>LED螢幕掛燈</p></div>
 </div>
 <!-- 贈品圖：上傳 GIFT02.png 至 GitHub 後，將 data-src 改成 src 即可顯示；600×600 PNG -->
-<div class="gift-image"><img src="https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/brand_monthly_activities-3.png" alt="億視界智能LED護眼檯燈送螢幕掛燈" loading="lazy"></div>
+<div class="gift-image"><img src="images/monthly/gift_02.png" alt="億視界智能LED護眼檯燈送螢幕掛燈" loading="lazy"></div>
 </div>
 <a class="cta" href="https://www.momoshop.com.tw/product/15163117">立即搶購 ›</a>
 </article>
@@ -206,7 +624,7 @@
 <div class="offer-gift"><strong>買就送</strong><p>K39自動擺頭三段風扇</p></div>
 </div>
 <!-- 贈品圖：上傳 GIFT03.png 至 GitHub 後，將 data-src 改成 src 即可顯示；600×600 PNG -->
-<div class="gift-image"><img src="https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/brand_monthly_activities-4.png" alt="360度循環風扇吸頂燈送K39自動擺頭三段風扇" loading="lazy"></div>
+<div class="gift-image"><img src="images/monthly/gift_03.png" alt="360度循環風扇吸頂燈送K39自動擺頭三段風扇" loading="lazy"></div>
 </div>
 <a class="cta" href="https://www.momoshop.com.tw/product/13233364">立即搶購 ›</a>
 </article>
@@ -218,7 +636,7 @@
 <div class="offer-gift"><strong>滿 $1,999 登記抽</strong><p>旋鈕藍牙音箱</p></div>
 </div>
 <!-- 贈品圖：上傳 GIFT04.png 至 GitHub 後，將 data-src 改成 src 即可顯示；600×600 PNG -->
-<div class="gift-image"><img src="https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/brand_monthly_activities-5.png" alt="滿$1,999登記抽旋鈕藍牙音箱" loading="lazy"></div>
+<div class="gift-image"><img src="images/monthly/gift_04.png" alt="滿$1,999登記抽旋鈕藍牙音箱" loading="lazy"></div>
 </div>
 <a class="cta" href="https://housing2012.com/pages/everlight-led-event">活動詳情 ›</a>
 </article>
@@ -227,7 +645,7 @@
 <!-- ==================================================
 【04｜本月必買商品】
 可自行調整：商品資料於底部 PRODUCT_DATA 對應區塊獨立設定；系列 BN 仍可自行更換。
-背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG04.jpg')。 建議背景尺寸：1920 × 1080 px（可裁切，勿放重要文字）。
+背景圖：將下方 --bg-image: none 改為 --bg-image: url('images/picks/background.jpg')。 建議背景尺寸：1920 × 1080 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
@@ -239,23 +657,23 @@
 <!-- ==================================================
 【05｜品牌主視覺輪播】
 可自行調整：修改 C01 至 C03 圖片網址、alt 與 href；複製 track 內 article 新增輪播。data-interval 為毫秒，5000 即 5 秒。
-背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG05.jpg')。 建議背景尺寸：1920 × 1200 px（可裁切，勿放重要文字）。
+背景圖：將下方 --bg-image: none 改為 --bg-image: url('images/carousel/background.jpg')。 建議背景尺寸：1920 × 1200 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
 <section id="brand" class="section-bg" style="--bg-image: none; --bg-overlay: transparent; --bg-size: cover; --bg-position: center;">
 <h2>好光生活提案</h2>
 <div class="ev-carousel" data-interval="5000" aria-label="品牌主視覺輪播"><div class="track" tabindex="0">
-<article><a href="https://promote.everlight.com/InvoiceReg.asp?id=35526"><div class="media wide"><span>品牌 BN 預留<br>C02.jpg<br>1920 × 1080 px</span><!-- 建議圖片尺寸：1920 × 1080 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img src="https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/%E8%BC%AA%E6%92%AD4.png" alt="億光購燈節周周抽iPhone 18Pro、王品商品卡"></div></a></article>
-<article><a href="https://www.momoshop.com.tw/goods/GoodsDetail.jsp?i_code=14847436"><div class="media wide"><span>品牌 BN 預留<br>C01.jpg<br>1920 × 1080 px</span><!-- 建議圖片尺寸：1920 × 1080 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img src="https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/%E8%BC%AA%E6%92%AD1.png" alt="億視界 智能 LED護眼檯燈"></div></a></article>
-<article><a href="https://www.momoshop.com.tw/goods/GoodsDetail.jsp?i_code=13370880"><div class="media wide"><span>品牌 BN 預留<br>C02.jpg<br>1920 × 1080 px</span><!-- 建議圖片尺寸：1920 × 1080 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img src="https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/%E8%BC%AA%E6%92%AD2.png" alt="億光超節能LED球泡燈10W13W16W"></div></a></article>
-<article><a href="https://www.momoshop.com.tw/goods/GoodsDetail.jsp?i_code=9609865"><div class="media wide"><span>品牌 BN 預留<br>C03.jpg<br>1920 × 1080 px</span><!-- 建議圖片尺寸：1920 × 1080 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img src="https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/%E8%BC%AA%E6%92%AD3.png" alt="億光星飛LED遙控調光調色吸頂燈"></div></a></article>
+<article><a href="https://promote.everlight.com/InvoiceReg.asp?id=35526"><div class="media wide"><span>品牌 BN 預留<br>C02.jpg<br>1920 × 1080 px</span><!-- 建議圖片尺寸：1920 × 1080 px；將 data-src 改為 src 並填入 本地圖片相對路徑。 --><img src="images/carousel/banner_04.png" alt="億光購燈節周周抽iPhone 18Pro、王品商品卡"></div></a></article>
+<article><a href="https://www.momoshop.com.tw/goods/GoodsDetail.jsp?i_code=14847436"><div class="media wide"><span>品牌 BN 預留<br>C01.jpg<br>1920 × 1080 px</span><!-- 建議圖片尺寸：1920 × 1080 px；將 data-src 改為 src 並填入 本地圖片相對路徑。 --><img src="images/carousel/banner_01.png" alt="億視界 智能 LED護眼檯燈"></div></a></article>
+<article><a href="https://www.momoshop.com.tw/goods/GoodsDetail.jsp?i_code=14837646"><div class="media wide"><span>品牌 BN 預留<br>C02.jpg<br>1920 × 1080 px</span><!-- 建議圖片尺寸：1920 × 1080 px；將 data-src 改為 src 並填入 本地圖片相對路徑。 --><img src="images/carousel/banner_02.png" alt="億光超節能LED球泡燈10W13W16W"></div></a></article>
+<article><a href="https://www.momoshop.com.tw/goods/GoodsDetail.jsp?i_code=9609865"><div class="media wide"><span>品牌 BN 預留<br>C03.jpg<br>1920 × 1080 px</span><!-- 建議圖片尺寸：1920 × 1080 px；將 data-src 改為 src 並填入 本地圖片相對路徑。 --><img src="images/carousel/banner_03.png" alt="億光星飛LED遙控調光調色吸頂燈"></div></a></article>
 </div><button class="prev" type="button" aria-label="上一張">‹</button><button class="next" type="button" aria-label="下一張">›</button><div class="controls"><div class="dots"></div></div></div>
 </section>
 <!-- ==================================================
 【06｜人氣熱銷商品】
 可自行調整：商品資料於底部 PRODUCT_DATA 對應區塊獨立設定；系列 BN 仍可自行更換。
-背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG06.jpg')。 建議背景尺寸：1920 × 1080 px（可裁切，勿放重要文字）。
+背景圖：將下方 --bg-image: none 改為 --bg-image: url('images/best/background.jpg')。 建議背景尺寸：1920 × 1080 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
@@ -268,7 +686,7 @@
 【07｜YouTube 商品開箱】
 影片封面由 YouTube 提供；若自行製作建議 1280 × 720 px。
 可自行調整：修改 VIDEO_ID、影片標題與說明；複製 review-item 新增影片，一排一部。
-背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG07.jpg')。 建議背景尺寸：1920 × 1080 px（可裁切，勿放重要文字）。
+背景圖：將下方 --bg-image: none 改為 --bg-image: url('images/review/background.jpg')。 建議背景尺寸：1920 × 1080 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
@@ -294,44 +712,39 @@
 <!-- ==================================================
 【08｜LED 吸頂燈主打系列】
 可自行調整：商品資料於底部 PRODUCT_DATA 對應區塊獨立設定；系列 BN 仍可自行更換。
-背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG08.jpg')。 建議背景尺寸：1920 × 1920 px（可裁切，勿放重要文字）。
+背景圖：將下方 --bg-image: none 改為 --bg-image: url('images/ceiling/background.jpg')。 建議背景尺寸：1920 × 1920 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
 <section id="ceiling" class="section-bg" style="--bg-image: none; --bg-overlay: transparent; --bg-size: cover; --bg-position: center;">
 <h2>一盞好光．LED 吸頂燈</h2>
 <div class="series">
-<div class="hero ">
-<div class="media "><span>圖片預留<br>E01.jpg<br>1600 × 1200 px</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：1600 × 1200 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img data-src="https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/E01.jpg" alt="" loading="lazy">
-</div>
-<div>
-<h3>一盞好光，升級居家光感</h3>
-<p>依坪數、亮度與需求選購</p>
-</div>
-</div>
-<!-- 商品設定：請於底部 PRODUCT_DATA 對應區塊填寫四組商品資料。主圖 1000 × 1000 px。 -->
+<!-- LED 吸頂燈滿版 BN -->
+<!-- 建議圖片尺寸：1920 × 720 px -->
+<div class="series-banner">
+    <img src="images/ceiling/banner.jpg"
+         alt="億光 LED 吸頂燈系列"
+         loading="lazy">
+</div><!-- 商品設定：請於底部 PRODUCT_DATA 對應區塊填寫四組商品資料。主圖 1000 × 1000 px。 -->
 <div class="grid momo-products PD_wrapper" data-product-group="ceiling"><p class="note">商品編號待設定</p></div>
 </div>
 </section>
 <!-- ==================================================
 【09｜LED 燈泡系列】
 可自行調整：商品資料於底部 PRODUCT_DATA 對應區塊獨立設定；系列 BN 仍可自行更換。
-背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG09.jpg')。 建議背景尺寸：1920 × 1920 px（可裁切，勿放重要文字）。
+背景圖：將下方 --bg-image: none 改為 --bg-image: url('images/bulbs/background.jpg')。 建議背景尺寸：1920 × 1920 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
 <section id="bulbs" class="section-bg" style="--bg-image: none; --bg-overlay: transparent; --bg-size: cover; --bg-position: center;">
 <h2>日常好光・LED 燈泡</h2>
 <div class="series bulb">
-<div class="hero ">
-<div class="media "><span>圖片預留<br>E02.jpg<br>1600 × 1200 px</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：1600 × 1200 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img data-src="https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/E02.jpg" alt="" loading="lazy">
-</div>
-<div>
-<h3>日常好光，輕鬆換新</h3>
-<p>單入選購・多入組合</p>
-</div>
+<!-- LED 燈泡滿版 BN -->
+<!-- 建議圖片尺寸：1920 × 720 px -->
+<div class="series-banner">
+    <img src="images/bulbs/banner.jpg"
+         alt="億光 LED 燈泡系列"
+         loading="lazy">
 </div>
 <!-- 商品設定：請於底部 PRODUCT_DATA 對應區塊填寫四組商品資料。主圖 1000 × 1000 px。 -->
 <div class="grid momo-products PD_wrapper" data-product-group="bulbs"><p class="note">商品編號待設定</p></div>
@@ -340,7 +753,7 @@
 <!-- ==================================================
 【10｜間接照明系列】
 可自行調整：商品資料於底部 PRODUCT_DATA 對應區塊獨立設定；保留 id 供快速分類跳轉。
-背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG10.jpg')。 建議背景尺寸：1920 × 1080 px（可裁切，勿放重要文字）。
+背景圖：將下方 --bg-image: none 改為 --bg-image: url('images/indirect/background.jpg')。 建議背景尺寸：1920 × 1080 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
@@ -353,7 +766,7 @@
 <!-- ==================================================
 【11｜商辦空間系列】
 可自行調整：商品資料於底部 PRODUCT_DATA 對應區塊獨立設定；保留 id 供快速分類跳轉。
-背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG10.jpg')。 建議背景尺寸：1920 × 1080 px（可裁切，勿放重要文字）。
+背景圖：將下方 --bg-image: none 改為 --bg-image: url('images/office/background.jpg')。 建議背景尺寸：1920 × 1080 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
@@ -366,7 +779,7 @@
 <!-- ==================================================
 【12｜億光 LED 照明小學堂】
 可自行調整：修改知識文字、G01 至 G04 色溫圖片；規格及安全資訊須核對。
-背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG12.jpg')。 建議背景尺寸：1920 × 1920 px（可裁切，勿放重要文字）。
+背景圖：將下方 --bg-image: none 改為 --bg-image: url('images/guide/background.jpg')。 建議背景尺寸：1920 × 1920 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
@@ -375,30 +788,30 @@
 <div class="grid">
 <div class="tile">
 <h3>坪數怎麼選？</h3>
-<p>依空間大小參考商品適用坪數。</p>
-<div class="media "><span>圖片預留<br>G01.jpg<br>800 × 1000 px</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：800 × 1000 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img src="https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/G01.png" alt="" loading="lazy">
+<!-- <p>依空間大小參考商品適用坪數。</p> -->
+<div class="media "><span>圖片預留<br>room_size.jpg<br>800 × 1000 px</span><!-- 將下方 data-src 改為 src 並填入 本地圖片相對路徑 -->
+<!-- 建議圖片尺寸：800 × 1000 px；將 data-src 改為 src 並填入 本地圖片相對路徑。 --><img src="images/guide/room_size.png" alt="" loading="lazy">
 </div>
 </div>
 <div class="tile">
 <h3>亮度怎麼看？</h3>
-<p>流明 LM 數字越大越亮。</p>
-<div class="media "><span>圖片預留<br>G02.jpg<br>800 × 1000 px</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：800 × 1000 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img data-src="https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/G02.jpg" alt="" loading="lazy">
+<!-- <p>流明 LM 數字越大越亮。</p> -->
+<div class="media "><span>圖片預留<br>brightness.jpg<br>800 × 1000 px</span><!-- 將下方 data-src 改為 src 並填入 本地圖片相對路徑 -->
+<!-- 建議圖片尺寸：800 × 1000 px；將 data-src 改為 src 並填入 本地圖片相對路徑。 --><img src="images/guide/brightness.png" alt="" loading="lazy">
 </div>
 </div>
 <div class="tile">
 <h3>光色怎麼選？</h3>
-<p>色溫 K 數字越小越暖，越大越冷。</p>
-<div class="media "><span>圖片預留<br>G03.jpg<br>800 × 1000 px</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：800 × 1000 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img data-src="https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/G03.jpg" alt="" loading="lazy">
+<!-- <p>色溫 K 數字越小越暖，越大越冷。</p> -->
+<div class="media "><span>圖片預留<br>color_temperature.jpg<br>800 × 1000 px</span><!-- 將下方 data-src 改為 src 並填入 本地圖片相對路徑 -->
+<!-- 建議圖片尺寸：800 × 1000 px；將 data-src 改為 src 並填入 本地圖片相對路徑。 --><img src="images/guide/color_temperature.png" alt="" loading="lazy">
 </div>
 </div>
 <div class="tile">
 <h3>什麼是演色性？</h3>
-<p>Ra 表示光源呈現物體色彩的能力。</p>
-<div class="media "><span>圖片預留<br>G04.jpg<br>800 × 1000 px</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：800 × 1000 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img data-src="https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/G04.jpg" alt="" loading="lazy">
+<!-- <p>Ra 表示光源呈現物體色彩的能力。</p> -->
+<div class="media "><span>圖片預留<br>color_rendering.jpg<br>800 × 1000 px</span><!-- 將下方 data-src 改為 src 並填入 本地圖片相對路徑 -->
+<!-- 建議圖片尺寸：800 × 1000 px；將 data-src 改為 src 並填入 本地圖片相對路徑。 --><img src="images/guide/color_rendering.png" alt="" loading="lazy">
 </div>
 </div>
 </div>
@@ -406,15 +819,15 @@
 <!-- ==================================================
 【13｜五大照明實績案例】
 可自行調整：修改 H01 至 H05 為原廠授權實績照片及案例名稱。
-背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG13.jpg')。 建議背景尺寸：1920 × 1920 px（可裁切，勿放重要文字）。
+背景圖：將下方 --bg-image: none 改為 --bg-image: url('images/cases/background.jpg')。 建議背景尺寸：1920 × 1920 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
 <section id="cases" class="section-bg" style="--bg-image: none; --bg-overlay: transparent; --bg-size: cover; --bg-position: center;">
 <h2>億光照明・實績案例</h2>
 <div class="hero ">
-<div class="media "><span>圖片預留<br>H01.jpg<br>1600 × 900 px</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：1600 × 900 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img src="https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/Commercial_space.png" alt="" loading="lazy">
+<div class="media "><span>圖片預留<br>H01.jpg<br>1600 × 900 px</span><!-- 將下方 data-src 改為 src 並填入 本地圖片相對路徑 -->
+<!-- 建議圖片尺寸：1600 × 900 px；將 data-src 改為 src 並填入 本地圖片相對路徑。 --><img src="images/cases/commercial_space.png" alt="" loading="lazy">
 </div>
 <div>
 <h3>專業好光，打造優質空間</h3>
@@ -423,26 +836,26 @@
 </div>
 <div class="grid two" style="margin-top:12px">
 <div class="tile">
-<div class="media "><span>圖片預留<br>H02.jpg<br>1200 × 900 px</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：1200 × 900 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img src="https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/road_lighting.png" alt="" loading="lazy">
+<div class="media "><span>圖片預留<br>H02.jpg<br>1200 × 900 px</span><!-- 將下方 data-src 改為 src 並填入 本地圖片相對路徑 -->
+<!-- 建議圖片尺寸：1200 × 900 px；將 data-src 改為 src 並填入 本地圖片相對路徑。 --><img src="images/cases/road_lighting.png" alt="" loading="lazy">
 </div>
 <h3>道路照明</h3>
 </div>
 <div class="tile">
-<div class="media "><span>圖片預留<br>H03.jpg<br>1200 × 900 px</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：1200 × 900 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img src="https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/Landscape_Lighting.png" alt="" loading="lazy">
+<div class="media "><span>圖片預留<br>H03.jpg<br>1200 × 900 px</span><!-- 將下方 data-src 改為 src 並填入 本地圖片相對路徑 -->
+<!-- 建議圖片尺寸：1200 × 900 px；將 data-src 改為 src 並填入 本地圖片相對路徑。 --><img src="images/cases/landscape_lighting.png" alt="" loading="lazy">
 </div>
 <h3>景觀照明</h3>
 </div>
 <div class="tile">
-<div class="media "><span>圖片預留<br>H04.jpg<br>1200 × 900 px</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：1200 × 900 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img src="https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/Classroom_Library.png" alt="" loading="lazy">
+<div class="media "><span>圖片預留<br>H04.jpg<br>1200 × 900 px</span><!-- 將下方 data-src 改為 src 並填入 本地圖片相對路徑 -->
+<!-- 建議圖片尺寸：1200 × 900 px；將 data-src 改為 src 並填入 本地圖片相對路徑。 --><img src="images/cases/classroom_library.png" alt="" loading="lazy">
 </div>
 <h3>教育空間照明</h3>
 </div>
 <div class="tile">
-<div class="media "><span>圖片預留<br>售後服務圖<br>1920 × 1080 px（依原圖比例）</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：1200 × 900 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img src="https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/Underground_Parking_Lot.png" alt="" loading="lazy">
+<div class="media "><span>圖片預留<br>售後服務圖<br>1920 × 1080 px（依原圖比例）</span><!-- 將下方 data-src 改為 src 並填入 本地圖片相對路徑 -->
+<!-- 建議圖片尺寸：1200 × 900 px；將 data-src 改為 src 並填入 本地圖片相對路徑。 --><img src="images/cases/underground_Parking_Lot.png" alt="" loading="lazy">
 </div>
 <h3>停車場照明</h3>
 </div>
@@ -451,7 +864,7 @@
 <!-- ==================================================
 【14｜品牌形象影片】
 可自行調整：替換 iframe src 與下方 YouTube 連結的影片 ID；目前保留原廠影片。
-背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG14.jpg')。 建議背景尺寸：1920 × 1080 px（可裁切，勿放重要文字）。
+背景圖：將下方 --bg-image: none 改為 --bg-image: url('images/film/background.jpg')。 建議背景尺寸：1920 × 1080 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
@@ -469,15 +882,15 @@
 <!-- ==================================================
 【15｜品牌故事】
 可自行調整：修改 I01.jpg、品牌介紹與核心價值；避免未販售的智能物聯訴求。
-背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG15.jpg')。 建議背景尺寸：1920 × 1080 px（可裁切，勿放重要文字）。
+背景圖：將下方 --bg-image: none 改為 --bg-image: url('images/story/background.jpg')。 建議背景尺寸：1920 × 1080 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
 <section id="story" class="section-bg" style="--bg-image: none; --bg-overlay: transparent; --bg-size: cover; --bg-position: center;">
 <h2>關於億光照明</h2>
 <div class="hero ">
-<div class="media "><span>圖片預留<br>I01.jpg<br>1600 × 900 px</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：1600 × 900 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img src="https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/everlight_build.png" alt="億光電子" loading="lazy">
+<div class="media "><span>圖片預留<br>I01.jpg<br>1600 × 900 px</span><!-- 將下方 data-src 改為 src 並填入 本地圖片相對路徑 -->
+<!-- 建議圖片尺寸：1600 × 900 px；將 data-src 改為 src 並填入 本地圖片相對路徑。 --><img src="images/story/company_building.png" alt="億光電子" loading="lazy">
 </div>
 <div>
 <h3>源自專業，點亮美好生活</h3>
@@ -502,72 +915,84 @@
 <!-- ==================================================
 【16｜安裝與售後服務】
 可自行調整：修改實際安裝、保固、使用說明及客服資訊。
-背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG16.jpg')。 建議背景尺寸：1920 × 600 px（可裁切，勿放重要文字）。
+背景圖：將下方 --bg-image: none 改為 --bg-image: url('images/service/background.jpg')。 建議背景尺寸：1920 × 600 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
 <section id="service" class="section-bg" style="--bg-image: none; --bg-overlay: transparent; --bg-size: cover; --bg-position: center;">
 <h2>售後服務</h2>
-<div class="media "><span>圖片預留<br>售後服務圖<br>1920 × 1080 px（依原圖比例）</span><!-- 將下方 data-src 改為 src 並填入 GitHub 圖片網址 -->
-<!-- 建議圖片尺寸：1200 × 900 px；將 data-src 改為 src 並填入 GitHub 網址。 --><img src="https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/General-Warranty-Information.png" alt="" loading="lazy">
+<div class="media "><span>圖片預留<br>售後服務圖<br>1920 × 1080 px（依原圖比例）</span><!-- 將下方 data-src 改為 src 並填入 本地圖片相對路徑 -->
+<!-- 建議圖片尺寸：1200 × 900 px；將 data-src 改為 src 並填入 本地圖片相對路徑。 --><img src="images/service/warranty.png" alt="" loading="lazy">
 </div>
 </section>
 <!-- ==================================================
 【17｜品牌頁尾】
 可自行調整：修改品牌標語及 Logo（800 × 200 px 透明 PNG）；保留 #top 可返回頂端。
-背景圖：將下方 --bg-image: none 改為 --bg-image: url('https://YOUR-ACCOUNT.github.io/YOUR-REPO/images/BG17.jpg')。 建議背景尺寸：1920 × 400 px（可裁切，勿放重要文字）。
+背景圖：將下方 --bg-image: none 改為 --bg-image: url('images/footer/background.jpg')。 建議背景尺寸：1920 × 400 px（可裁切，勿放重要文字）。
 停用背景：改回 none。遮罩可改 --bg-overlay: rgba(0,0,0,0.25)；位置可改 center top；尺寸可改 contain。
 可在 style 內追加 --bg-color: #eaf3f8; --bg-padding: 32px; --bg-title: #092c54; --bg-subtitle: #0068b7; --bg-text: #092c54;（深色背景請改用白色文字）。
 ================================================== -->
-<footer class="section-bg" style="--bg-image: none; --bg-overlay: transparent; --bg-size: cover; --bg-position: center;">
-<div class="logo"><img src="https://raw.githubusercontent.com/housingphoto/EVERLIGHT/refs/heads/main/Flagship%20Store/everlight_LOGO-White.png" alt="億光照明品牌標誌"></div>
-<p>科技好光・點亮美好生活</p>
-<a href="#top">TOP</a></footer>
+<!-- 品牌頁尾｜橫式科技識別帶 -->
+<footer class="section-bg brand-strip">
+    <a class="brand-link" href="#">
+    <div class="logo">
+        <img src="images/common/logo_white.png"
+             alt="億光照明品牌">
+    </div>
+    <p class="brand-slogan">
+        科技好光，點亮美好生活
+    </p></a>
+    <a class="brand-top" href="#top">
+        ↑ TOP
+    </a>
+</footer>
 </main>
+<script>document.querySelectorAll(".ev img[src]").forEach(img=>{const fail=()=>{img.removeAttribute("src");img.style.display="none";};img.addEventListener("error",fail);if(img.complete&&!img.naturalWidth)fail();});</script>
 <script>
-/* 【商品資料設定】六組獨立維護，每組四個商品。圖片 1000 × 1000 px；售價手動填寫。 */
+/* 【商品資料設定】商品圖片欄位預設留空；請貼入對應商品的 momo 官方圖片完整網址（https://i3.momoshop.com.tw/...）。六組獨立維護，每組四個商品。圖片 1000 × 1000 px；promo 為促銷口號，可留空；name 為單行品名；price 手動填寫數字或含 $ 的金額。 */
 const PRODUCT_DATA = {
   // 【本月必買】
-  picks: [
-    {"id": "15495365", "image": "", "name": "", "price": ""},
-    {"id": "15495363", "image": "", "name": "", "price": ""},
-    {"id": "15495364", "image": "", "name": "", "price": ""},
-    {"id": "15495361", "image": "", "name": "", "price": ""}
+ picks: [
+    {"id": "11912336", "image": "https://i3.momoshop.com.tw/1790798816/goodsimg/0011/912/336/11912336_R_m.webp", "promo": "3-4坪適用", "name": "億光30W星晴遙控吸頂燈", "price": "899"},
+    {"id": "11912328", "image": "https://i1.momoshop.com.tw/1790770029/goodsimg/0011/912/328/11912328_R1_m.webp", "promo": "5-6坪適用", "name": "億光50W星晴遙控吸頂燈", "price": "1390"},
+    {"id": "9609866", "image": "https://i4.momoshop.com.tw/1793413678/goodsimg/0009/609/866/9609866_R_m.webp", "promo": "買就送安裝服務", "name": "億光60W星飛遙控吸頂燈", "price": "3790"},
+    {"id": "9609865", "image": "https://i4.momoshop.com.tw/1793413681/goodsimg/0009/609/865/9609865_R_m.webp", "promo": "買就送安裝服務", "name": "億光80W星飛遙控吸頂燈", "price": "6290"}
   ],
+
   // 【人氣熱銷】
   best: [
-    {"id": "14837646", "image": "https://i2.momoshop.com.tw/1778133945/goodsimg/0014/837/646/14837646_R_m.webp", "name": "", "price": ""},
-    {"id": "", "image": "", "name": "", "price": ""},
-    {"id": "", "image": "", "name": "", "price": ""},
-    {"id": "", "image": "", "name": "", "price": ""}
+    {"id": "14847436", "image": "https://i1.momoshop.com.tw/1778464387/goodsimg/0014/847/436/14847436_R_m.webp", "promo": "台灣CNS AA級認證", "name": "億光智能LED護眼檯燈", "price": "1799"},
+    {"id": "13599472", "image": "https://i2.momoshop.com.tw/1793413706/goodsimg/0013/599/472/13599472_R_m.webp", "promo": "6-7坪適用", "name": "億光60W星炫遙控吸頂燈", "price": "2990"},
+    {"id": "14837646", "image": "https://i3.momoshop.com.tw/1778133945/goodsimg/0014/837/646/14837646_R_m.webp", "promo": "平均$58/顆", "name": "億光13W戰鬥款LED燈泡", "price": "588"},
+    {"id": "14837649", "image": "https://i4.momoshop.com.tw/1778133956/goodsimg/0014/837/649/14837649_R_m.webp", "promo": "平均$89/顆", "name": "億光16W戰鬥款LED燈泡", "price": "899"}
   ],
   // 【LED 吸頂燈】
   ceiling: [
-    {"id": "14837646", "image": "https://i2.momoshop.com.tw/1778133945/goodsimg/0014/837/646/14837646_R_m.webp", "name": "", "price": ""},
-    {"id": "", "image": "", "name": "", "price": ""},
-    {"id": "", "image": "", "name": "", "price": ""},
-    {"id": "", "image": "", "name": "", "price": ""}
+    {"id": "11912336", "image": "https://i3.momoshop.com.tw/1790798816/goodsimg/0011/912/336/11912336_R_m.webp", "promo": "3-4坪適用", "name": "億光30W星晴遙控吸頂燈", "price": "899"},
+    {"id": "14837653", "image": "https://i4.momoshop.com.tw/1779934314/goodsimg/0014/837/653/14837653_R_m.webp", "promo": "5-6坪適用", "name": "億光45W和樂遙控吸頂燈", "price": "3290"},
+    {"id": "14837652", "image": "https://i1.momoshop.com.tw/1793413693/goodsimg/0014/837/652/14837652_R_m.webp", "promo": "7-8坪適用", "name": "億光65W和樂遙控吸頂燈", "price": "4290"},
+    {"id": "14837696", "image": "https://i1.momoshop.com.tw/1783327439/goodsimg/0014/837/696/14837696_R_m.webp", "promo": "9-10坪適用", "name": "億光85W和樂遙控吸頂燈", "price": "6990"}
   ],
   // 【LED 燈泡】
   bulbs: [
-    {"id": "14837646", "image": "https://i2.momoshop.com.tw/1778133945/goodsimg/0014/837/646/14837646_R_m.webp", "name": "", "price": ""},
-    {"id": "", "image": "", "name": "", "price": ""},
-    {"id": "", "image": "", "name": "", "price": ""},
-    {"id": "", "image": "", "name": "", "price": ""}
+    {"id": "13370888", "image": "https://i1.momoshop.com.tw/1778147774/goodsimg/0013/370/888/13370888_R_m.webp", "promo": "節能標章 3年保固", "name": "億光12W環保標章LED燈泡", "price": "109"},
+    {"id": "13370887", "image": "https://i3.momoshop.com.tw/1778147785/goodsimg/0013/370/887/13370887_R_m.webp", "promo": "節能標章 3年保固", "name": "億光15W環保標章LED燈泡", "price": "129"},
+    {"id": "14837656", "image": "https://i1.momoshop.com.tw/1778133936/goodsimg/0014/837/656/14837656_R_m.webp", "promo": "☆全電壓、超高光效☆", "name": "億光13W戰鬥款LED燈泡", "price": "79"},
+    {"id": "14837658", "image": "https://i3.momoshop.com.tw/1778133949/goodsimg/0014/837/658/14837658_R_m.webp ", "promo": "☆全電壓、超高光效☆", "name": "億光16W戰鬥款LED燈泡", "price": "109"}
   ],
   // 【間接照明】
   indirect: [
-    {"id": "", "image": "", "name": "", "price": ""},
-    {"id": "", "image": "", "name": "", "price": ""},
-    {"id": "", "image": "", "name": "", "price": ""},
-    {"id": "", "image": "", "name": "", "price": ""}
+    {"id": "11912238", "image": "https://i2.momoshop.com.tw/1778225717/goodsimg/0011/912/238/11912238_R_m.webp", "promo": "一體成型取代傳統燈座", "name": "億光1呎5W支架層板燈T5", "price": "499/4入"},
+    {"id": "7054108", "image": "https://i2.momoshop.com.tw/1778254862/goodsimg/0007/054/108/7054108_R_m.webp", "promo": "節能50%UP！更明亮", "name": "億光2呎9W支架層板燈T5", "price": "169"},
+    {"id": "13381307", "image": "https://i2.momoshop.com.tw/1778225904/goodsimg/0013/381/307/13381307_R_m.webp", "promo": "無藍光危害護眼升級", "name": "億光9.5cm 10W星聚崁燈", "price": "199"},
+    {"id": "10791070", "image": "https://i1.momoshop.com.tw/1778234476/goodsimg/0010/791/070/10791070_R_m.webp", "promo": "無藍光危害護眼升級", "name": "億光15cm 15W星皓崁燈", "price": "269"}
   ],
   // 【商辦空間】
   office: [
-    {"id": "", "image": "", "name": "", "price": ""},
-    {"id": "", "image": "", "name": "", "price": ""},
-    {"id": "", "image": "", "name": "", "price": ""},
-    {"id": "", "image": "", "name": "", "price": ""}
+    {"id": "10148180", "image": "https://i3.momoshop.com.tw/1778223564/goodsimg/0010/148/180/10148180_R_m.webp", "promo": "辦公室燈具首選", "name": "億光2呎10W T8玻璃燈管", "price": "1299"},
+    {"id": "10148182", "image": "https://i1.momoshop.com.tw/1797999134267/goodsimg/0010/148/182/10148182_L_m.webp", "promo": "辦公室燈具首選", "name": "億光4呎20W T8玻璃燈管", "price": "1699"},
+    {"id": "10597345", "image": "https://i4.momoshop.com.tw/1797997997876/goodsimg/0010/597/345/10597345_L_m.webp", "promo": "超高壽命24000hr", "name": "億光40W LED均光平板燈", "price": "899"},
+    {"id": "10597343", "image": "https://i3.momoshop.com.tw/1778234487/goodsimg/0010/597/343/10597343_R_m.webp", "promo": "超高壽命24000hr", "name": "億光40W LED均光平板燈", "price": "2560"}
   ]
 };
 for(const el of document.querySelectorAll('.ev .momo-products')){
@@ -577,15 +1002,16 @@ for(const el of document.querySelectorAll('.ev .momo-products')){
  if(!items.length){const p=document.createElement('p');p.className='note';p.textContent='商品編號待設定｜主圖 1000 × 1000 px';el.append(p);continue;}
  for(const [index,data] of items.entries()){
   const id=String(data.id||'').trim();
-  if(!/^\d+$/.test(id)){const card=document.createElement('div');card.className='tile';const media=document.createElement('div');media.className='media square';media.textContent='商品主圖 1000 × 1000 px';const name=document.createElement('h3');name.textContent='商品 ' +(index+1)+'｜ID 待設定';card.append(media,name);el.append(card);continue;}
+  if(!/^\d+$/.test(id)){const card=document.createElement('div');card.className='tile';const media=document.createElement('div');media.className='media square';media.textContent='商品主圖 1000 × 1000 px';const promo=document.createElement('p');promo.className='product-promo';promo.textContent=data.promo||'';const name=document.createElement('h3');name.textContent='商品 ' +(index+1)+'｜ID 待設定';const price=document.createElement('p');price.className='price is-empty';price.textContent='售價請見賣場';card.append(media,promo,name,price);el.append(card);continue;}
 
   const card=document.createElement('div');card.className='tile PD_slide js-PD_id';card.dataset.id=id;
   const a=document.createElement('a');a.className='PD js-PD_url';a.href='https://www.momoshop.com.tw/goods/GoodsDetail.jsp?i_code='+id;
   const media=document.createElement('div');media.className='media square PD_img';
   const img=document.createElement('img');img.className='js-PD_img';img.alt=data.name||('商品 '+id);img.loading='lazy';if(data.image)img.src=data.image;img.addEventListener('error',()=>img.removeAttribute('src'));media.append(img);
   const hint=document.createElement('span');hint.textContent='商品主圖待設定';media.append(hint);a.append(media);
-  const name=document.createElement('h3');name.className='js-PD_txt2';name.textContent=data.name||('商品編號 '+id);a.append(name);
-  const price=document.createElement('p');price.className='price js-PD_price GDS-'+id;price.textContent=data.price||'售價請見賣場';a.append(price);
+  const promo=document.createElement('p');promo.className='product-promo';promo.textContent=data.promo||'';promo.title=promo.textContent;a.append(promo);
+  const name=document.createElement('h3');name.className='js-PD_txt2';name.textContent=data.name||('商品編號 '+id);name.title=name.textContent;a.append(name);
+  const price=document.createElement('p');price.className='price js-PD_price GDS-'+id;const amount=String(data.price??'').trim();if(/^[$＄]?\s*[0-9][0-9,]*(?:\.[0-9]+)?$/.test(amount)){const currency=document.createElement('span');currency.className='currency';currency.textContent='$';price.append(currency,document.createTextNode(amount.replace(/^[$＄]\s*/,'')));}else{price.textContent=amount||'售價請見賣場';if(!amount)price.classList.add('is-empty');}a.append(price);
   card.append(a);el.append(card);
  }
 }
