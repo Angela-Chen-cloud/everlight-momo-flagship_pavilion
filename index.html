@@ -278,97 +278,6 @@
     opacity: .85;
 }
 /* ========================================
-   十大商品分類｜手機及平板橫向滑動
-   全部分類單排排列，每次顯示兩個
-======================================== */
-
-@media (max-width: 1024px) {
-
-    .ev > .nav {
-        display: grid;
-
-        /* 全部分類維持單排 */
-        grid-template-columns: none;
-        grid-template-rows: 1fr;
-        grid-auto-flow: column;
-
-        /* 每次顯示兩個分類 */
-        grid-auto-columns: calc((100% - 10px) / 2);
-
-        gap: 10px;
-        padding: 12px;
-        min-width: 0;
-        box-sizing: border-box;
-
-        /* 開啟左右滑動 */
-        overflow-x: auto;
-        overflow-y: hidden;
-
-        /* 滑動自動對齊 */
-        scroll-snap-type: x mandatory;
-        scroll-padding-inline: 12px;
-        scroll-behavior: smooth;
-
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior-x: contain;
-
-        /* 隱藏捲動條，保留滑動功能 */
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-    }
-
-    /* 分類按鈕樣式 */
-    .ev .nav a {
-        grid-column: auto;
-        grid-row: auto;
-
-        min-width: 0;
-        min-height: 50px;
-
-        box-sizing: border-box;
-        padding: 12px 8px;
-
-        font-size: 16px;
-        font-weight: 700;
-        white-space: nowrap;
-
-        scroll-snap-align: start;
-    }
-
-    /* 隱藏 Chrome、Safari 捲動條 */
-    .ev > .nav::-webkit-scrollbar {
-        display: none;
-    }
-
-}
-
-
-/* ========================================
-   手機版分類按鈕細部設定
-======================================== */
-
-@media (max-width: 600px) {
-
-    .ev .nav a {
-        font-size: 15px;
-        min-height: 46px;
-    }
-
-}
-
-
-/* ========================================
-   尊重裝置減少動態效果設定
-======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .ev > .nav {
-        scroll-behavior: auto;
-    }
-
-}
-/* ========================================
    本月強檔活動｜滿版 BN 設定
    建議圖片尺寸：1920 × 720 px
 ======================================== */
@@ -534,37 +443,94 @@
     outline: 2px solid #00d9ef;
     outline-offset: 2px;
 }
+/* ========================================
+   十大商品分類｜RWD 橫向滑動修正版
+   電腦：10 欄單排
+   平板及手機：單排滑動，每次顯示 2 欄
+======================================== */
 
-/* 平板版：5 欄 × 2 排 */
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
+
     .ev > .nav {
-        grid-template-columns: repeat(5,minmax(0,1fr));
-        gap: 8px;
-        padding: 10px;
+
+        /* 改用 Flexbox，避免 Grid 欄數衝突 */
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: stretch;
+
+        /* 清除舊版 Grid 設定 */
+        grid-template-columns: none;
+        grid-template-rows: none;
+        grid-auto-columns: auto;
+
+        /* 分類間距與容器寬度 */
+        width: 100%;
+        min-width: 0;
+        gap: 10px;
+        padding: 12px;
+        box-sizing: border-box;
+
+        /* 啟用橫向滑動 */
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        /* 滑動自動對齊 */
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 12px;
+
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+
+        /* 隱藏捲動條 */
+        scrollbar-width: none;
+        -ms-overflow-style: none;
     }
 
-    .ev .nav a {
-        font-size: 14px;
+    /* 每個按鈕固定占一半寬度 */
+    .ev > .nav > a {
+
+        flex: 0 0 calc((100% - 10px) / 2);
+
+        width: calc((100% - 10px) / 2);
+        min-width: 0;
+        max-width: none;
+        min-height: 50px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 12px 8px;
+        box-sizing: border-box;
+
+        font-size: 16px;
+        font-weight: 700;
+        text-align: center;
+        white-space: nowrap;
+
+        border-radius: 8px;
+
+        scroll-snap-align: start;
     }
+
+    /* 隱藏 Chrome、Safari 捲動條 */
+    .ev > .nav::-webkit-scrollbar {
+        display: none;
+    }
+
 }
 
-/* 手機版：5 欄 × 2 排 */
+/* 手機版細部調整 */
 @media (max-width: 600px) {
-    .ev > .nav {
-        grid-template-columns: repeat(5,minmax(0,1fr));
-        gap: 5px;
-        padding: 8px;
+
+    .ev > .nav > a {
+        font-size: 15px;
+        min-height: 46px;
     }
 
-    .ev .nav a {
-        font-size: clamp(10px,2.6vw,13px);
-        min-height: 42px;
-        padding: 10px 2px;
-        border-radius: 6px;
-    }
-}
-
-/* 減少動態效果的裝置設定 */
+}/* 減少動態效果的裝置設定 */
 @media (prefers-reduced-motion: reduce) {
     .ev .nav a {
         transition: none;
